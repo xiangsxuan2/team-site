@@ -24,13 +24,13 @@ export const featuredProjects: Project[] = [
     description:
       '一个关于自我认知与关系的轻量产品。按友情、亲密、自我、沟通、家庭分类，每道题只回答一个问题就能看见自己的一个行为模式；也可以发给对方，看看两个人哪里不一样。不用注册、不上传、全站免费，答完即看。',
     year: '2026',
-    role: 'Product & Engineering',
+    role: '产品 & 工程',
     tags: ['Product', 'Mobile Web', 'Privacy-first'],
     status: 'live',
     cover: 'shots/deeptouch.webp',
     coverAlt: 'DeepTouch 首屏界面',
     monogram: 'DT',
-    links: [{ label: 'Open DeepTouch', href: 'https://deeptouch.space/', kind: 'site' }],
+    links: [{ label: '打开 DeepTouch', href: 'https://deeptouch.space/', kind: 'site' }],
   },
   {
     id: 'card-preview',
@@ -40,7 +40,7 @@ export const featuredProjects: Project[] = [
     description:
       '一款竖屏扑克 Roguelite 小游戏，浏览器打开即玩，单手也能打一局。正式版 12 关加无尽模式，每 4 轮一个章节，带商店与关底 Boss；另有新手辅助降低前几关难度。当前线上是 v0.2.0 的可玩构建。',
     year: '2026',
-    role: 'Engineering',
+    role: '工程',
     tags: ['Game', 'Roguelite', 'Mobile Web'],
     status: 'live',
     cover: 'shots/card-preview.webp',
@@ -48,7 +48,7 @@ export const featuredProjects: Project[] = [
     monogram: '5C',
     links: [
       {
-        label: 'Play Now',
+        label: '立即体验',
         href: 'https://xiangsxuan2.github.io/Card-Preview/',
         kind: 'demo',
       },
@@ -63,13 +63,13 @@ export const featuredProjects: Project[] = [
 
 export const exploringProject: Project = {
   id: 'global-trade',
-  title: 'Global Trade',
+  title: '全球贸易',
   subtitle: '外贸方向的新项目',
   tagline: '把产品开发能力放进真实的商业场景。',
   description:
     '正在规划和准备中的方向。我们想把过去在产品与技术上的积累，用到真实的外贸业务场景里 —— 具体产品形态还在验证中，等做出可以看的东西再放上来。',
   year: '2026',
-  role: 'In Progress',
+  role: '开发中',
   tags: ['Exploring', 'B2B'],
   status: 'exploring',
   monogram: 'GT',

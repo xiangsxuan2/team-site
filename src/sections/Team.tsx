@@ -94,9 +94,9 @@ export function Team() {
       <Reveal className="mt-16">
         <div className="rounded-xl border border-border p-7 lg:p-9">
           <div className="flex items-center gap-3 font-mono text-eyebrow uppercase text-muted-foreground">
-            <span>How we hand off</span>
+            <span>交接方式</span>
             <span className="h-px flex-1 bg-border" />
-            <span>Zero telephone game</span>
+            <span>中间没有传话损耗</span>
           </div>
 
           <ol className="mt-8 flex flex-col gap-0 md:flex-row md:items-stretch">

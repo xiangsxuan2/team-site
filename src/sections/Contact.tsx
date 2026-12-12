@@ -16,11 +16,17 @@ export function Contact() {
 
         <RevealGroup className="mt-10" stagger={0.1}>
           <RevealItem>
-            <p className="text-display font-medium">{site.contactLine}</p>
+            <p className="text-h2 font-medium text-balance">{site.contactLine}</p>
           </RevealItem>
           <RevealItem>
-            <p className="text-display font-serif italic font-normal text-signal">
+            {/* 中文用衬线但不斜体：倾斜的中文大字在高字号下会糊成一团 */}
+            <p className="text-h2 font-serif font-normal text-signal text-balance">
               {site.contactLineEmphasis}
+            </p>
+          </RevealItem>
+          <RevealItem>
+            <p className="mt-6 font-mono text-eyebrow uppercase text-white/35">
+              {site.contactLineEn}
             </p>
           </RevealItem>
         </RevealGroup>

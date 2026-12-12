@@ -1,4 +1,4 @@
-# MAKEREAL — 团队数字名片
+# 丞象组合 — 团队数字名片
 
 一个用于黑客松现场展示、并作为团队长期线上名片的单页作品集站点。
 纯静态：`React + TypeScript + Vite + Tailwind CSS v4 + shadcn/ui + Motion + Lenis`，构建产物直接丢到 GitHub Pages。
@@ -62,7 +62,8 @@ scripts/
 
 ## 内容怎么改
 
-- **换团队名**：`src/data/site.ts` → `site.name` / `site.nameZh`。
+- **换团队名**：`src/data/site.ts` → `site.name`（只存中文，不配英文副标）。
+- **调整中英层级**：中文承担信息，英文只做首屏标语的视觉锚点与小号副标。要加新英文前先看 `src/data/site.ts` 顶部注释里的四条限制。
 - **加一个作品**：`src/data/projects.ts` → `featuredProjects` 追加一条；把截图放到 `public/shots/`，`cover` 填相对路径。
 - **加一个小工具**：`utilityProjects` 追加；行内只展示名称、一句话、标签和入口。
 - **换首屏大标题**：`heroLineOne` / `heroLineTwo` / `heroLineTwoEmphasis`。

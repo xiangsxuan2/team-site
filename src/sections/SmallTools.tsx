@@ -11,7 +11,7 @@ export function SmallTools() {
         <SectionHeading
           index="05"
           label="Small tools"
-          title={site.toolsLine}
+          title={site.toolsTitle}
           description="日常开发和真实问题里攒下来的小东西。不需要大版面，能用就好。"
         />
       </Reveal>

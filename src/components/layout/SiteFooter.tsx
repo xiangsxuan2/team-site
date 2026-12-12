@@ -17,7 +17,7 @@ export function SiteFooter() {
           onClick={scrollToTop}
           className="group inline-flex w-fit items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-white/50 transition-colors hover:text-white"
         >
-          Back to top
+          回到顶部
           <ArrowUp className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" />
         </button>
       </div>

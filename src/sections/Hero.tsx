@@ -5,11 +5,11 @@ import { members, site } from '@/data/site'
 import { scrollToId } from '@/hooks/useLenis'
 
 const KEYWORDS = [
-  'PRODUCT THINKING',
-  'ENGINEERING',
-  'AI INTEGRATION',
-  'INTERFACE DESIGN',
-  'SHIPPING REAL THINGS',
+  '产品思维',
+  '工程实现',
+  'AI 集成',
+  '界面设计',
+  '把想法做出来',
 ]
 
 export function Hero() {
@@ -29,10 +29,10 @@ export function Hero() {
           <div className="flex flex-wrap items-center gap-3 font-mono text-eyebrow uppercase text-muted-foreground">
             <span className="inline-flex items-center gap-2">
               <span className="size-1.5 rounded-full bg-signal" />
-              {site.nameZh}
+              {site.name}
             </span>
             <span className="h-px w-8 bg-border" />
-            <span>Product × Engineering</span>
+            <span>产品 × 工程</span>
             <span className="h-px w-8 bg-border" />
             <span>{site.year}</span>
           </div>
@@ -53,9 +53,13 @@ export function Hero() {
 
           <RevealItem className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-5">
-              <p className="max-w-md text-lead text-muted-foreground">{site.subtitle}</p>
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground/80">
-                {site.subtitleZh}
+              <p className="max-w-lg text-lead text-muted-foreground">
+                {site.subtitleZhLead}
+                <br className="lg:hidden" />
+                {site.subtitleZhRest}
+              </p>
+              <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground/80">
+                {site.subtitleEn}
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -64,7 +68,7 @@ export function Hero() {
                   onClick={() => scrollToId('works')}
                   className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85"
                 >
-                  View selected works
+                  查看代表作品
                   <ArrowDownRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
                 </button>
                 <a
@@ -88,11 +92,11 @@ export function Hero() {
                   >
                     <span className="text-base font-medium">
                       {member.name}
-                      <span className="ml-2 font-mono text-eyebrow uppercase text-muted-foreground">
+                      <span className="ml-2 hidden font-mono text-eyebrow uppercase text-muted-foreground xl:inline">
                         {member.latin}
                       </span>
                     </span>
-                    <span className="shrink-0 font-mono text-eyebrow uppercase text-muted-foreground">
+                    <span className="shrink-0 font-mono text-eyebrow whitespace-nowrap uppercase text-muted-foreground">
                       {member.roleEn}
                     </span>
                   </li>

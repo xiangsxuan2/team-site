@@ -36,9 +36,9 @@ export function Approach() {
 
                   <div className="flex-1">
                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                      <h3 className="text-xl font-medium tracking-tight">{step.label}</h3>
+                      <h3 className="text-xl font-medium tracking-tight">{step.labelZh}</h3>
                       <span className="font-mono text-eyebrow uppercase text-muted-foreground">
-                        {step.labelZh}
+                        {step.label}
                       </span>
                     </div>
                     <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground text-pretty">

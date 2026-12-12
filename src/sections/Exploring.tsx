@@ -2,35 +2,43 @@ import { Reveal, RevealGroup, RevealItem } from '@/components/motion/Reveal'
 import { Section, SectionHeading } from '@/components/layout/Section'
 import { Monogram } from '@/components/Monogram'
 import { exploringProject } from '@/data/projects'
+import { site } from '@/data/site'
 
 export function Exploring() {
   return (
     <Section id="exploring" tone="ink">
-      <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
+      {/* 标题独占整行：中文长句在窄列里会被生硬折行，全宽才是它该有的体量 */}
+      <Reveal>
+        <SectionHeading
+          index="04"
+          label="Exploring"
+          tone="ink"
+          title={
+            <>
+              {site.exploringTitleLead}
+              <span className="block">
+                {site.exploringTitleRest}
+                <span className="font-serif font-normal text-signal">
+                  {site.exploringTitleEmphasis}
+                </span>
+                。
+              </span>
+            </>
+          }
+          description="下一件想做的事，是把产品开发能力带进真实的商业场景。"
+        />
+      </Reveal>
+
+      <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-6">
           <Reveal>
-            <SectionHeading
-              index="04"
-              label="Exploring"
-              tone="ink"
-              title={
-                <>
-                  Exploring New Possibilities in{' '}
-                  <span className="font-serif italic font-normal text-signal">Global Trade.</span>
-                </>
-              }
-              description="下一件想做的事，是把产品开发能力带进真实的商业场景。"
-            />
-          </Reveal>
-
-          <Reveal className="mt-10">
             <div className="flex flex-wrap items-center gap-3">
               <span className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-white/70">
                 <span className="relative flex size-1.5">
                   <span className="absolute inline-flex size-full animate-ping rounded-full bg-signal opacity-60" />
                   <span className="relative inline-flex size-1.5 rounded-full bg-signal" />
                 </span>
-                In Progress
+                {site.exploringBadge}
               </span>
               <span className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-white/40">
                 {exploringProject.year}
@@ -63,7 +71,7 @@ export function Exploring() {
                   </p>
                 </div>
                 <span className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-white/40">
-                  Coming soon
+                  即将上线
                 </span>
               </div>
             </div>

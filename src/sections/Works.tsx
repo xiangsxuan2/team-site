@@ -34,7 +34,7 @@ export function Works() {
         <SectionHeading
           index="03"
           label="Selected works"
-          title="两个从 0 到上线的产品"
+          title={site.worksTitle}
           description={site.worksIntro}
         />
       </Reveal>

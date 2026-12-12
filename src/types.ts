@@ -59,5 +59,8 @@ export interface ApproachStep {
 
 export interface NavItem {
   id: string
+  /** 导航主标签：中文 */
   label: string
+  /** 小号英文副标，只用于移动端菜单 */
+  labelEn?: string
 }

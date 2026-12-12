@@ -58,9 +58,9 @@ export function SiteHeader() {
             className="group flex items-baseline gap-2 text-left"
             aria-label={`${site.name} — 回到顶部`}
           >
-            <span className="text-sm font-medium tracking-[0.2em]">{site.name}</span>
+            <span className="text-sm font-medium tracking-[0.16em]">{site.name}</span>
             <span className="hidden font-mono text-eyebrow uppercase text-muted-foreground sm:inline">
-              / portfolio
+              / 产品工作室
             </span>
           </button>
 
@@ -120,9 +120,14 @@ export function SiteHeader() {
                   initial={{ opacity: 0, y: reduce ? 0 : 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: reduce ? 0 : 0.04 * i, duration: 0.4, ease: EASE }}
-                  className="border-b border-border py-4 text-left text-3xl font-medium tracking-tight"
+                  className="flex items-baseline gap-3 border-b border-border py-4 text-left"
                 >
-                  {item.label}
+                  <span className="text-3xl font-medium tracking-tight">{item.label}</span>
+                  {item.labelEn ? (
+                    <span className="font-mono text-eyebrow uppercase text-muted-foreground">
+                      {item.labelEn}
+                    </span>
+                  ) : null}
                 </motion.button>
               ))}
             </nav>
