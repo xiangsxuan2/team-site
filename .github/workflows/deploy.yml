@@ -39,7 +39,9 @@ jobs:
 
       - uses: actions/configure-pages@v5
         with:
-          # 首次运行时自动为仓库启用 Pages（省去手动去 Settings 点一次）
+          # 尝试自动启用 Pages。注意：GITHUB_TOKEN 权限不足时会报
+          # 'Resource not accessible by integration'，此时需要仓库所有者
+          # 在 Settings -> Pages -> Source 里手动选一次 GitHub Actions。
           enablement: true
 
       - uses: actions/upload-pages-artifact@v3
