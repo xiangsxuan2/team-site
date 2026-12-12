@@ -1,0 +1,194 @@
+@import 'tailwindcss';
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* 自托管字体（不走 Google Fonts，避免国内访问问题） */
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------
+   设计 token：色板 / 字体 / 字号阶梯 / 圆角 / 动效曲线
+   ------------------------------------------------------------------ */
+@theme inline {
+  --font-sans: 'Geist Variable', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-serif: 'Instrument Serif', 'Songti SC', Georgia, serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Mono', monospace;
+
+  /* 中性色（warm neutral）+ 一个强调色 */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* 品牌语义色 */
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-signal: var(--signal);
+  --color-signal-soft: var(--signal-soft);
+
+  /* 字号阶梯：大标题用 clamp 做流体排版 */
+  --text-display: clamp(2.75rem, 9vw, 7.5rem);
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.035em;
+  --text-h2: clamp(2rem, 5vw, 3.75rem);
+  --text-h2--line-height: 1.02;
+  --text-h2--letter-spacing: -0.025em;
+  --text-h3: clamp(1.375rem, 2.4vw, 1.875rem);
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: -0.015em;
+  --text-eyebrow: 0.6875rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.16em;
+  --text-lead: clamp(1rem, 1.35vw, 1.1875rem);
+  --text-lead--line-height: 1.6;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* 动效曲线与时长（与 lib/motion.ts 保持一致） */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 42s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Light only：这个站点是单主题，深色仅用于局部 ink 区块
+   ------------------------------------------------------------------ */
+:root {
+  --background: oklch(0.985 0.002 90);
+  --foreground: oklch(0.175 0.004 90);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.175 0.004 90);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.175 0.004 90);
+  --primary: oklch(0.175 0.004 90);
+  --primary-foreground: oklch(0.985 0.002 90);
+  --secondary: oklch(0.96 0.003 90);
+  --secondary-foreground: oklch(0.205 0.004 90);
+  --muted: oklch(0.96 0.003 90);
+  --muted-foreground: oklch(0.505 0.006 90);
+  --accent: oklch(0.96 0.003 90);
+  --accent-foreground: oklch(0.205 0.004 90);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.9 0.004 90);
+  --input: oklch(0.9 0.004 90);
+  --ring: oklch(0.62 0.19 32);
+
+  --ink: oklch(0.165 0.004 90);
+  --ink-foreground: oklch(0.97 0.002 90);
+  --signal: oklch(0.585 0.196 32);
+  --signal-soft: oklch(0.94 0.03 45);
+
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans antialiased;
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    /* Lenis 接管后由它自己处理滚动，这里作为无 JS 时的兜底 */
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    /* 防止 marquee / 视差在大屏上撑出横向滚动条 */
+    overflow-x: clip;
+    font-feature-settings: 'ss01', 'cv01';
+    text-rendering: optimizeLegibility;
+  }
+
+  /* 中英混排：中文段落稍宽松一点行高 */
+  p {
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--signal);
+    color: oklch(0.99 0 0);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+  }
+
+  /* 尊重系统的减少动效设置 */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 1400px;
+  padding-inline: 1.25rem;
+  @media (width >= 640px) {
+    padding-inline: 2rem;
+  }
+  @media (width >= 1024px) {
+    padding-inline: 3rem;
+  }
+}
+
+/* 细腻的纸面颗粒，用于大色块上提升质感 */
+@utility grain {
+  position: relative;
+}

@@ -1,0 +1,63 @@
+/**
+ * 全站内容类型定义。
+ * 页面组件只消费这些类型，不硬编码文案 —— 新增成员/项目时只改 data/*.ts。
+ */
+
+export type LinkKind = 'site' | 'github' | 'demo' | 'mail' | 'other'
+
+export interface SiteLink {
+  label: string
+  href: string
+  kind: LinkKind
+}
+
+export type ProjectStatus = 'live' | 'in-progress' | 'exploring' | 'pending'
+
+export interface Project {
+  /** 稳定 id，用于锚点与 key */
+  id: string
+  title: string
+  /** 中文副标题 / 定位 */
+  subtitle: string
+  /** 一句话介绍（列表位使用） */
+  tagline: string
+  /** 卡片正文（2—3 句，事实性描述） */
+  description: string
+  year: string
+  role: string
+  tags: string[]
+  status: ProjectStatus
+  /** 截图路径（相对 public/），缺失时渲染 monogram 兜底 */
+  cover?: string
+  /** 截图 alt 文本 */
+  coverAlt?: string
+  /** 视觉兜底用的两个字母 */
+  monogram: string
+  links: SiteLink[]
+}
+
+export interface Member {
+  id: string
+  name: string
+  latin: string
+  role: string
+  roleEn: string
+  monogram: string
+  /** 该成员负责的动词列表，用于 hero / 卡片装饰 */
+  focus: string[]
+  duties: string[]
+  /** 展示重点：一句克制的能力概括 */
+  statement: string
+}
+
+export interface ApproachStep {
+  id: string
+  label: string
+  labelZh: string
+  detail: string
+}
+
+export interface NavItem {
+  id: string
+  label: string
+}

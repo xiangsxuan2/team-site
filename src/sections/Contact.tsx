@@ -1,0 +1,65 @@
+import { ArrowUpRight } from 'lucide-react'
+import { Reveal, RevealGroup, RevealItem } from '@/components/motion/Reveal'
+import { contacts, site } from '@/data/site'
+
+export function Contact() {
+  return (
+    <section id="contact" className="scroll-mt-20 bg-ink text-ink-foreground">
+      <div className="container-page py-[clamp(5rem,11vw,9rem)]">
+        <Reveal>
+          <div className="flex items-center gap-3 font-mono text-eyebrow uppercase text-white/40">
+            <span>07</span>
+            <span className="h-px w-8 bg-white/20" />
+            <span>Contact</span>
+          </div>
+        </Reveal>
+
+        <RevealGroup className="mt-10" stagger={0.1}>
+          <RevealItem>
+            <p className="text-display font-medium">{site.contactLine}</p>
+          </RevealItem>
+          <RevealItem>
+            <p className="text-display font-serif italic font-normal text-signal">
+              {site.contactLineEmphasis}
+            </p>
+          </RevealItem>
+        </RevealGroup>
+
+        <Reveal className="mt-16 lg:mt-24" delay={0.1}>
+          <div className="grid gap-8 border-t border-white/15 pt-8 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <p className="max-w-xs text-sm leading-relaxed text-white/50 text-pretty">
+                {site.footerNote} 想聊产品、聊技术，或者一起做点什么，随时找我们。
+              </p>
+            </div>
+
+            <div className="lg:col-span-6 lg:col-start-7">
+              <ul className="grid gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-2">
+                {contacts.map((contact) => (
+                  <li key={contact.href}>
+                    <a
+                      href={contact.href}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="group flex items-center justify-between gap-4 bg-ink px-5 py-5 transition-colors hover:bg-white/5"
+                    >
+                      <span>
+                        <span className="block font-mono text-[0.6rem] uppercase tracking-[0.14em] text-white/40">
+                          {contact.label}
+                        </span>
+                        <span className="mt-1 block text-sm text-white/90">
+                          {contact.href.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                        </span>
+                      </span>
+                      <ArrowUpRight className="size-4 shrink-0 text-white/40 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
