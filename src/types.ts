@@ -9,6 +9,8 @@ export interface SiteLink {
   label: string
   href: string
   kind: LinkKind
+  /** 展示文案；缺省时从 href 里剥掉协议与末尾斜杠 */
+  display?: string
 }
 
 export type ProjectStatus = 'live' | 'in-progress' | 'exploring' | 'pending'

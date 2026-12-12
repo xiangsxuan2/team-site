@@ -94,11 +94,17 @@ export const members: Member[] = [
 ]
 
 /**
- * 联系方式：目前只用已经确认可用的两个入口。
- * 需要加邮箱/微信/飞书时，在这里追加一条即可（Contact 区块会自动渲染）。
- * 不要填未经确认的邮箱地址 —— 宁可少一个入口，也不要给访问者一个死链。
+ * 联系方式：GitHub / DeepTouch / 邮箱，三个已经确认可用的入口。
+ * 需要加微信或飞书时，在这里追加一条即可（Contact 区块会自动渲染）。
+ * 不要填未经确认的地址 —— 宁可少一个入口，也不要给访问者一个死链。
  */
 export const contacts: SiteLink[] = [
   { label: 'GitHub', href: 'https://github.com/xiangsxuan2', kind: 'github' },
   { label: 'DeepTouch', href: 'https://deeptouch.space/', kind: 'site' },
+  {
+    label: '邮箱',
+    href: 'mailto:xiangshouxuan@foxmail.com',
+    display: 'xiangshouxuan@foxmail.com',
+    kind: 'mail',
+  },
 ]

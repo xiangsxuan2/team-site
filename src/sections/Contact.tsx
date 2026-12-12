@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Mail } from 'lucide-react'
 import { Reveal, RevealGroup, RevealItem } from '@/components/motion/Reveal'
 import { contacts, site } from '@/data/site'
 
@@ -41,26 +41,37 @@ export function Contact() {
 
             <div className="lg:col-span-6 lg:col-start-7">
               <ul className="grid gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-2">
-                {contacts.map((contact) => (
-                  <li key={contact.href}>
-                    <a
-                      href={contact.href}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="group flex items-center justify-between gap-4 bg-ink px-5 py-5 transition-colors hover:bg-white/5"
-                    >
-                      <span>
-                        <span className="block font-mono text-[0.6rem] uppercase tracking-[0.14em] text-white/40">
-                          {contact.label}
+                {contacts.map((contact, i) => {
+                  const isMail = contact.kind === 'mail'
+                  // 单数条数时最后一条占满整行，避免右下角留一个空格子
+                  const spanFull = contacts.length % 2 === 1 && i === contacts.length - 1
+
+                  return (
+                    <li key={contact.href} className={spanFull ? 'sm:col-span-2' : undefined}>
+                      <a
+                        href={contact.href}
+                        target={isMail ? undefined : '_blank'}
+                        rel={isMail ? undefined : 'noreferrer noopener'}
+                        className="group flex items-center justify-between gap-4 bg-ink px-5 py-5 transition-colors hover:bg-white/5"
+                      >
+                        <span>
+                          <span className="block font-mono text-[0.6rem] uppercase tracking-[0.14em] text-white/40">
+                            {contact.label}
+                          </span>
+                          <span className="mt-1 block text-sm break-all text-white/90">
+                            {contact.display ??
+                              contact.href.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                          </span>
                         </span>
-                        <span className="mt-1 block text-sm text-white/90">
-                          {contact.href.replace(/^https?:\/\//, '').replace(/\/$/, '')}
-                        </span>
-                      </span>
-                      <ArrowUpRight className="size-4 shrink-0 text-white/40 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
-                    </a>
-                  </li>
-                ))}
+                        {isMail ? (
+                          <Mail className="size-4 shrink-0 text-white/40 transition-colors duration-300 group-hover:text-white" />
+                        ) : (
+                          <ArrowUpRight className="size-4 shrink-0 text-white/40 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
+                        )}
+                      </a>
+                    </li>
+                  )
+                })}
               </ul>
             </div>
           </div>
