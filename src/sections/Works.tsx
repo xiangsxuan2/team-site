@@ -1,5 +1,6 @@
 import { ArrowUpRight, Play } from 'lucide-react'
 import { ProjectCover } from '@/components/ProjectCover'
+import { TradeWallCover } from '@/components/TradeWallCover'
 import { Reveal, RevealGroup, RevealItem } from '@/components/motion/Reveal'
 import { Section, SectionHeading } from '@/components/layout/Section'
 import { featuredProjects } from '@/data/projects'
@@ -50,12 +51,16 @@ export function Works() {
                   className={cn('lg:col-span-7', flipped ? 'lg:order-2' : 'lg:order-1')}
                 >
                   <div className="overflow-hidden rounded-xl border border-border bg-card [&_img]:transition-transform [&_img]:duration-700 [&_img]:ease-[cubic-bezier(.16,1,.3,1)] group-hover/work:[&_img]:scale-[1.02]">
-                    <ProjectCover
-                      src={project.cover}
-                      alt={project.coverAlt}
-                      monogram={project.monogram}
-                      className="aspect-16/10 rounded-none"
-                    />
+                    {project.coverVariant === 'trade-wall' ? (
+                      <TradeWallCover className="aspect-16/10" />
+                    ) : (
+                      <ProjectCover
+                        src={project.cover}
+                        alt={project.coverAlt}
+                        monogram={project.monogram}
+                        className="aspect-16/10 rounded-none"
+                      />
+                    )}
                   </div>
                 </RevealItem>
 

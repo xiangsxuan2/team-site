@@ -1,4 +1,5 @@
 import type { ApproachStep, Project } from '@/types'
+import { tradeProject } from '@/data/trade'
 
 /**
  * 作品数据。
@@ -9,6 +10,7 @@ import type { ApproachStep, Project } from '@/types'
  * - Code2LlmPrompt     https://github.com/xiangsxuan2/Code2LlmPrompt （README）
  * - ListMyStarts       https://github.com/xiangsxuan2/ListMyStarts （README）
  * - WinLauncher        https://github.com/xiangsxuan2/WinLauncher （README）
+ * - 外贸通             https://xiangsxuan2.github.io/ForeignTradeWebsite/ （产品站，见 data/trade.ts）
  *
  * 刻意没有放进来的两个（详见 README「内容取舍说明」）：
  * - IntelliSenseLocalizer：仓库 fork 自 stratosblue/IntelliSenseLocalizer，不是团队原创。
@@ -59,22 +61,8 @@ export const featuredProjects: Project[] = [
       },
     ],
   },
+  tradeProject,
 ]
-
-export const exploringProject: Project = {
-  id: 'global-trade',
-  title: '全球贸易',
-  subtitle: '外贸方向的新项目',
-  tagline: '把产品开发能力放进真实的商业场景。',
-  description:
-    '正在规划和准备中的方向。我们想把过去在产品与技术上的积累，用到真实的外贸业务场景里 —— 具体产品形态还在验证中，等做出可以看的东西再放上来。',
-  year: '2026',
-  role: '开发中',
-  tags: ['Exploring', 'B2B'],
-  status: 'exploring',
-  monogram: 'GT',
-  links: [],
-}
 
 /**
  * 轻量工具集：只放原创、且能给出仓库依据的项目。
@@ -149,29 +137,34 @@ export const approachSteps: ApproachStep[] = [
     label: 'Discover',
     labelZh: '发现问题',
     detail: '先弄清楚真实场景里到底卡在哪，而不是先想功能。',
+    example: '外贸通的起点：合规检查散在群聊、表格和平台后台之间，没有一处是干净的。',
   },
   {
     id: 'define',
     label: 'Define',
     labelZh: '定义需求',
     detail: '把问题收敛成一句可以被判断的产品定义。',
+    example: '不是再做一个 AI 聊天框，而是「岗位」—— 有职责、有红线、有交付物。',
   },
   {
     id: 'design',
     label: 'Design',
     labelZh: '设计体验',
     detail: '用最小可行的交互把核心流程跑通。',
+    example: '一个工作台只做一件事；最后一步永远由人拍板，草稿从不自动发送。',
   },
   {
     id: 'build',
     label: 'Build',
     labelZh: '工程实现',
     detail: '直接写、直接跑，把设计变成可点击的东西。',
+    example: '12 个岗位档案、89 条规则条款、一条命令跑通的逐帧录制流水线。',
   },
   {
     id: 'deliver',
     label: 'Deliver',
     labelZh: '上线交付',
     detail: '部署到公网，用真实链接代替提案。',
+    example: '可下载的 Windows 安装包，加三段能复现的演示片。',
   },
 ]

@@ -44,6 +44,11 @@ export function Approach() {
                     <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground text-pretty">
                       {step.detail}
                     </p>
+                    {step.example ? (
+                      <p className="mt-3 max-w-lg border-l-2 border-signal/40 pl-3 text-xs leading-relaxed text-muted-foreground/80 text-pretty">
+                        {step.example}
+                      </p>
+                    ) : null}
                   </div>
                 </li>
               </RevealItem>

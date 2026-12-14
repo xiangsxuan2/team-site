@@ -3,8 +3,8 @@ import { SiteHeader } from '@/components/layout/SiteHeader'
 import { useLenis } from '@/hooks/useLenis'
 import { About } from '@/sections/About'
 import { Approach } from '@/sections/Approach'
+import { CaseStudy } from '@/sections/CaseStudy'
 import { Contact } from '@/sections/Contact'
-import { Exploring } from '@/sections/Exploring'
 import { Hero } from '@/sections/Hero'
 import { SmallTools } from '@/sections/SmallTools'
 import { Team } from '@/sections/Team'
@@ -29,7 +29,7 @@ export default function App() {
         <About />
         <Team />
         <Works />
-        <Exploring />
+        <CaseStudy />
         <SmallTools />
         <Approach />
         <Contact />

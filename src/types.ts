@@ -33,6 +33,11 @@ export interface Project {
   cover?: string
   /** 截图 alt 文本 */
   coverAlt?: string
+  /**
+   * 没有真实截图时，用站内绘制的封面代替图片。
+   * 目前只有外贸通用：把「12 个岗位墙」直接画出来，比截一张产品图更贴题。
+   */
+  coverVariant?: 'trade-wall'
   /** 视觉兜底用的两个字母 */
   monogram: string
   links: SiteLink[]
@@ -57,6 +62,61 @@ export interface ApproachStep {
   label: string
   labelZh: string
   detail: string
+  /** 挂一个真实项目里的例子，避免「五步法」停在空话层面 */
+  example?: string
+}
+
+/* ------------------------------------------------------------------
+   案例区（外贸通）数据结构
+   ------------------------------------------------------------------ */
+
+export type TradePositionStatus = 'live' | 'queued'
+
+export interface TradePosition {
+  /** 岗位简称，两个汉字，用于岗位墙 */
+  name: string
+  /** 岗位全称 */
+  role: string
+  status: TradePositionStatus
+}
+
+export interface TradeEmployee {
+  id: string
+  name: string
+  role: string
+  /** 真实界面录制的演示片封面（相对 public/） */
+  cover: string
+  coverAlt: string
+  /** 演示时长，与产品站标注一致 */
+  duration: string
+  /** 这位员工交付什么，一句话 */
+  line: string
+}
+
+export interface TradeRedline {
+  title: string
+  detail: string
+}
+
+export interface TradeStat {
+  value: string
+  unit?: string
+  label: string
+  detail: string
+}
+
+export interface TradeCase {
+  positions: TradePosition[]
+  employees: TradeEmployee[]
+  redlines: TradeRedline[]
+  stats: TradeStat[]
+  links: SiteLink[]
+  /** 产品自己写明的边界，照抄不加工 */
+  boundary: string
+  /** 演示片的来源说明 */
+  filmNote: string
+  /** 安装包版本与体积，显示在入口按钮旁 */
+  installMeta: string
 }
 
 export interface NavItem {

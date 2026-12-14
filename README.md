@@ -27,14 +27,15 @@ npm run lint       # oxlint
 src/
 ├─ data/            # 所有文案与项目资料都在这里，改内容不用碰组件
 │  ├─ site.ts       # 团队名、首屏文案、成员、联系方式、导航
-│  └─ projects.ts   # 代表作品 / 探索中项目 / 小工具 / 工作流程
+│  ├─ projects.ts   # 代表作品 / 小工具 / 工作流程
+│  └─ trade.ts      # 外贸通：作品卡 + 案例区（岗位墙 / 演示 / 红线 / 数字）
 ├─ types.ts         # Project、Member 等类型定义
 ├─ sections/        # 8 个页面区块，顺序即页面顺序
 ├─ components/
 │  ├─ ui/           # shadcn/ui 生成的原子组件（直接改，不是黑盒）
 │  ├─ motion/       # Reveal / RevealGroup / RevealItem / Marquee
 │  ├─ layout/       # 导航、页脚、Section 外壳与标题
-│  └─ ...           # Monogram、ProjectCover、GithubMark
+│  └─ ...           # Monogram、ProjectCover、TradeWallCover、GithubMark
 ├─ hooks/useLenis.ts   # 平滑滚动 + 锚点跳转（尊重减少动效设置）
 ├─ lib/motion.ts       # 全站动效参数（时长、曲线、stagger）
 ├─ lib/asset.ts        # public/ 资源路径（自动带 BASE_URL）
@@ -65,6 +66,8 @@ scripts/
 - **换团队名**：`src/data/site.ts` → `site.name`（只存中文，不配英文副标）。
 - **调整中英层级**：中文承担信息，英文只做首屏标语的视觉锚点与小号副标。要加新英文前先看 `src/data/site.ts` 顶部注释里的四条限制。
 - **加一个作品**：`src/data/projects.ts` → `featuredProjects` 追加一条；把截图放到 `public/shots/`，`cover` 填相对路径。
+- **改外贸通案例**：`src/data/trade.ts` 一处改完 —— 岗位数、在岗数、89 条条款、17 种语言、版本号与安装包链接都在里面。案例区的三张真实界面图在 `public/case/`（从产品站抓的演示帧，1600px webp）。
+  - 外贸通在作品区**没有用产品截图**，而是用 `TradeWallCover` 现场画了一张「12 个岗位墙」封面：产品界面是高密度深色 UI，缩到卡片尺寸后文字全糊，岗位墙反而更好懂。
 - **加一个小工具**：`utilityProjects` 追加；行内只展示名称、一句话、标签和入口。
 - **换首屏大标题**：`heroLineOne` / `heroLineTwo` / `heroLineTwoEmphasis`。
 - **加联系方式**：`contacts` 数组追加一条（Contact 区块自动渲染）。
@@ -81,7 +84,7 @@ node scripts/og.mjs         # 生成 public/og.png
 ```
 
 截图脚本用 Playwright 驱动**本机 Edge**（`channel: 'msedge'`），不需要额外下载 Chromium。
-只截团队自己的站点，不截第三方内容。
+只截团队自己的站点与团队自己的产品（外贸通演示帧），不截第三方内容。
 
 ## 部署到 GitHub Pages
 
@@ -109,6 +112,15 @@ node scripts/og.mjs         # 生成 public/og.png
 替代进来的是两个**确认原创**的项目：`ListMyStarts`、`WinLauncher`（见 `src/data/projects.ts` 顶部注释）。
 
 所有项目描述均来自 README / 站点 metadata / 实际截图，没有根据项目名猜测功能。
+
+## 外贸通（第三件作品 / 案例区）
+
+2026-12 补入。原文档里「外贸方向探索项目」留的是占位卡，现在产品已上线（v1.1.0，官网 + Windows 安装包），
+因此从「探索中」升级为**正式作品 + 独立案例区**，占位文案与 `Exploring` 区块一并删除。
+
+事实来源：产品站 <https://xiangsxuan2.github.io/ForeignTradeWebsite/>（2026-12-14 逐条核对）。
+写进页面的数字只有产品站上写明的那些：12 个岗位 / 3 位在岗 / 89 条条款 / 17 种语言 / 33 秒宣传片 / 34.03 MB。
+产品版本变了，只改 `src/data/trade.ts`（版本号、包大小、安装包链接都在那一个文件里）。
 
 ## 版权与许可
 
