@@ -1,7 +1,7 @@
 /**
  * 截图管线：把线上产品的真实界面抓成统一规格的封面。
  *
- * 用法：node scripts/shoot.mjs
+ * 用法：node scripts/shoot.mjs [id ...]（不传 id 时全部重拍）
  *
  * 约定：
  * - 只截团队自己的站点，不截第三方内容（版权 + 时效）。
@@ -35,7 +35,16 @@ const shots = [
     waitFor: 7000,
     tone: { from: '#0e1c17', to: '#050d0a' },
   },
+  {
+    id: 'miao',
+    url: 'https://xiangsxuan2.github.io/Miao/',
+    waitFor: 9000,
+    tone: { from: '#12261c', to: '#060d0a' },
+  },
 ]
+
+const requested = new Set(process.argv.slice(2))
+const selectedShots = requested.size > 0 ? shots.filter((shot) => requested.has(shot.id)) : shots
 
 async function shoot(browser, shot) {
   const page = await browser.newPage({
@@ -126,7 +135,7 @@ async function main() {
 
   const browser = await chromium.launch({ channel: 'msedge' })
   try {
-    for (const shot of shots) {
+    for (const shot of selectedShots) {
       const raw = await shoot(browser, shot)
       const out = path.join(OUT_DIR, `${shot.id}.webp`)
       await compose(raw, out, shot.tone)

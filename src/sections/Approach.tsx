@@ -10,7 +10,7 @@ export function Approach() {
         <div className="lg:col-span-4">
           <Reveal>
             <SectionHeading
-              index="06"
+              index="05"
               label="Approach"
               title={site.approachTitle}
               description="从发现问题，到定义需求，再到设计、开发和交付 —— 一条走完就开始下一条。"

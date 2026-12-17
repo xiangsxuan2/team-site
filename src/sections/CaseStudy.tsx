@@ -87,17 +87,20 @@ export function CaseStudy() {
           <BlockHead
             index="01"
             kicker="组队"
-            title="12 个岗位，3 位今天就能上班"
+            title={`${tradeCase.positions.length} 个岗位，${liveCount} 位今天就能上班`}
             note="岗位档案写清职责、能力、交付物、红线与边界；剩下的不提前造空壳入口，等业务线立项再开放入职。"
           />
         </Reveal>
 
-        <RevealGroup className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-3 lg:grid-cols-4">
+        <RevealGroup className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
           {tradeCase.positions.map((position) => {
             const live = position.status === 'live'
 
             return (
-              <RevealItem key={position.name} className="bg-ink">
+              <RevealItem
+                key={position.name}
+                className="rounded-xl border border-white/10 bg-white/[0.02]"
+              >
                 <div className="flex h-full flex-col justify-between gap-6 px-5 py-5">
                   <div className="flex items-center gap-2">
                     <span
@@ -157,14 +160,17 @@ export function CaseStudy() {
             <RevealItem key={employee.id}>
               <figure className="group h-full overflow-hidden rounded-xl border border-white/10 bg-white/[0.02]">
                 <div className="relative aspect-16/10 overflow-hidden bg-ink">
-                  <img
-                    src={asset(employee.cover)}
-                    alt={employee.coverAlt}
-                    loading="lazy"
-                    decoding="async"
-                    className="size-full object-cover transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.02]"
-                  />
-                  <span className="absolute right-3 bottom-3 rounded-full bg-ink/80 px-2 py-1 font-mono text-[0.55rem] tracking-[0.1em] text-white/70 backdrop-blur">
+                  <video
+                    controls
+                    playsInline
+                    preload="none"
+                    poster={asset(employee.cover)}
+                    aria-label={`${employee.name}真实界面演示：${employee.coverAlt}`}
+                    className="size-full object-contain"
+                  >
+                    <source src={asset(employee.video)} type="video/mp4" />
+                  </video>
+                  <span className="absolute top-3 right-3 rounded-full bg-ink/80 px-2 py-1 font-mono text-[0.55rem] tracking-[0.1em] text-white/70 backdrop-blur">
                     {employee.duration}
                   </span>
                 </div>
@@ -191,11 +197,11 @@ export function CaseStudy() {
             index="03"
             kicker="边界"
             title="每条红线都写进了代码"
-            note="写在档案里只是承诺，写进代码才是约束 —— 下面三条都是硬性的，模型不能绕过。"
+            note="写在档案里只是承诺，写进代码才是约束 —— 下面四条都是硬性的，模型不能绕过。"
           />
         </Reveal>
 
-        <RevealGroup className="mt-8 grid gap-8 lg:grid-cols-3 lg:gap-10">
+        <RevealGroup className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
           {tradeCase.redlines.map((redline, i) => (
             <RevealItem key={redline.title}>
               <div className="flex h-full flex-col gap-3 border-t border-white/15 pt-5">

@@ -2,13 +2,15 @@ import { tradeCase } from '@/data/trade'
 import { cn } from '@/lib/utils'
 
 /**
- * 外贸通的作品封面：直接把「12 个岗位墙」画出来。
+ * 外贸通的作品封面：直接把「岗位墙」画出来。
  *
  * 不用产品截图的原因：产品界面是深色高密度 UI，缩到卡片尺寸后文字全糊；
- * 而岗位墙本身就是这款产品最好懂的一句话（12 个岗位，3 位在岗）。
+ * 而岗位墙本身就是这款产品最好懂的一句话（岗位与在岗数从 data/trade.ts 读取）。
  * 只用站内色板（ink + signal），和 DeepTouch / 五张牌两张封面放在一起也不打架。
  */
 export function TradeWallCover({ className }: { className?: string }) {
+  const liveCount = tradeCase.positions.filter((position) => position.status === 'live').length
+
   return (
     <div
       className={cn(
@@ -26,11 +28,11 @@ export function TradeWallCover({ className }: { className?: string }) {
         <span>外贸通 · AI 员工平台</span>
         <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
           <span className="size-1.5 rounded-full bg-signal" aria-hidden="true" />
-          3 / 12 在岗
+          {liveCount} / {tradeCase.positions.length} 在岗
         </span>
       </div>
 
-      <ul className="relative mt-3 grid flex-1 grid-cols-4 grid-rows-3 gap-1.5 sm:mt-4 sm:gap-2">
+      <ul className="relative mt-3 grid flex-1 grid-cols-4 gap-1.5 sm:mt-4 sm:grid-cols-5 sm:gap-2">
         {tradeCase.positions.map((position) => {
           const live = position.status === 'live'
 

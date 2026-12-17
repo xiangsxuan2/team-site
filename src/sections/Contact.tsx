@@ -8,7 +8,7 @@ export function Contact() {
       <div className="container-page py-[clamp(5rem,11vw,9rem)]">
         <Reveal>
           <div className="flex items-center gap-3 font-mono text-eyebrow uppercase text-white/40">
-            <span>07</span>
+            <span>06</span>
             <span className="h-px w-8 bg-white/20" />
             <span>Contact</span>
           </div>

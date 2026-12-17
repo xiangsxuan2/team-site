@@ -8,9 +8,8 @@ import { tradeProject } from '@/data/trade'
  * - DeepTouch          https://deeptouch.space/  <meta name="description">
  * - Card-Preview       https://github.com/xiangsxuan2/Card-Preview （仓库 description + 在线 demo）
  * - Code2LlmPrompt     https://github.com/xiangsxuan2/Code2LlmPrompt （README）
- * - ListMyStarts       https://github.com/xiangsxuan2/ListMyStarts （README）
- * - WinLauncher        https://github.com/xiangsxuan2/WinLauncher （README）
  * - 外贸通             https://xiangsxuan2.github.io/ForeignTradeWebsite/ （产品站，见 data/trade.ts）
+ * - 动物排排站         https://xiangsxuan2.github.io/Miao/ 与仓库 README
  *
  * 刻意没有放进来的两个（详见 README「内容取舍说明」）：
  * - IntelliSenseLocalizer：仓库 fork 自 stratosblue/IntelliSenseLocalizer，不是团队原创。
@@ -62,69 +61,29 @@ export const featuredProjects: Project[] = [
     ],
   },
   tradeProject,
-]
-
-/**
- * 轻量工具集：只放原创、且能给出仓库依据的项目。
- * 展示原则见原文档：一句介绍 + 技术标签 + 入口，不占大版面。
- */
-export const utilityProjects: Project[] = [
   {
-    id: 'code2llmprompt',
-    title: 'Code2LlmPrompt',
-    subtitle: '代码转 LLM 提示词',
-    tagline: '把整个代码目录一键变成 AI 能读懂的提示词。',
+    id: 'animal-lineup',
+    title: '动物排排站',
+    subtitle: '动物方块拼图',
+    tagline: '把一群动物形方块不重叠地塞进目标网格，填满地形即过关。',
     description:
-      'code2prompt 的可视化外壳：选择目录、配置过滤规则，一键生成保留目录结构与注释的 Markdown / JSON / XML 提示词，并实时估算 token。',
-    year: '2025',
-    role: 'Windows · .NET 8',
-    tags: ['C#', 'WPF', 'MIT'],
-    status: 'live',
-    monogram: 'CL',
-    links: [
-      {
-        label: 'GitHub',
-        href: 'https://github.com/xiangsxuan2/Code2LlmPrompt',
-        kind: 'github',
-      },
-    ],
-  },
-  {
-    id: 'listmystarts',
-    title: 'ListMyStarts',
-    subtitle: 'Star 列表自动备份',
-    tagline: '让 GitHub Action 每天替你整理 Star 过的仓库。',
-    description:
-      '定时抓取自己 Star 过的仓库并生成 Markdown 汇总文件，方便阅读与备份；部署方式是 fork 后改一行用户名。',
+      '一款以动物形方块为拼块的益智小游戏：拖拽、吸附、旋转，把不规则的动物方块不重叠地塞进目标网格，全部放完并填满地形即过关。带撤销、提示、星级、体力和关卡系统；Cocos Creator 3.8.8 Web Mobile 构建，浏览器打开即玩。当前是 Web 试玩版，不是正式发行版本。',
     year: '2026',
-    role: 'GitHub Action',
-    tags: ['C#', 'Automation'],
+    role: '工程',
+    tags: ['Game', 'Puzzle', 'Cocos Creator'],
     status: 'live',
-    monogram: 'LM',
+    cover: 'shots/miao.webp',
+    coverAlt: '动物排排站游戏开始界面',
+    monogram: 'AL',
     links: [
       {
-        label: 'GitHub',
-        href: 'https://github.com/xiangsxuan2/ListMyStarts',
-        kind: 'github',
+        label: '在线试玩',
+        href: 'https://xiangsxuan2.github.io/Miao/',
+        kind: 'demo',
       },
-    ],
-  },
-  {
-    id: 'winlauncher',
-    title: 'WinLauncher',
-    subtitle: 'Windows 应用启动器',
-    tagline: '把 macOS Launchpad 的手感带到 Windows。',
-    description:
-      '面向 Windows 的现代化应用启动器：多策略扫描已安装应用、拼音与模糊搜索、Fluent Design 与毛玻璃视觉，MVVM + 依赖注入结构。',
-    year: '2025',
-    role: 'Windows · .NET 8',
-    tags: ['C#', 'WPF', 'Fluent'],
-    status: 'live',
-    monogram: 'WL',
-    links: [
       {
         label: 'GitHub',
-        href: 'https://github.com/xiangsxuan2/WinLauncher',
+        href: 'https://github.com/xiangsxuan2/Miao',
         kind: 'github',
       },
     ],
@@ -158,7 +117,7 @@ export const approachSteps: ApproachStep[] = [
     label: 'Build',
     labelZh: '工程实现',
     detail: '直接写、直接跑，把设计变成可点击的东西。',
-    example: '12 个岗位档案、89 条规则条款、一条命令跑通的逐帧录制流水线。',
+    example: '13 个岗位档案、89 条规则条款、一条命令跑通的逐帧录制流水线。',
   },
   {
     id: 'deliver',

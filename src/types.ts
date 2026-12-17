@@ -35,7 +35,7 @@ export interface Project {
   coverAlt?: string
   /**
    * 没有真实截图时，用站内绘制的封面代替图片。
-   * 目前只有外贸通用：把「12 个岗位墙」直接画出来，比截一张产品图更贴题。
+   * 目前只有外贸通用：把岗位墙直接画出来，比截一张产品图更贴题。
    */
   coverVariant?: 'trade-wall'
   /** 视觉兜底用的两个字母 */
@@ -84,9 +84,11 @@ export interface TradeEmployee {
   id: string
   name: string
   role: string
-  /** 真实界面录制的演示片封面（相对 public/） */
+  /** 真实界面演示片的封面 / 视频 poster（相对 public/） */
   cover: string
   coverAlt: string
+  /** 真实界面录制的演示片（相对 public/，mp4） */
+  video: string
   /** 演示时长，与产品站标注一致 */
   duration: string
   /** 这位员工交付什么，一句话 */

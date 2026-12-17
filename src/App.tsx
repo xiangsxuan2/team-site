@@ -6,7 +6,6 @@ import { Approach } from '@/sections/Approach'
 import { CaseStudy } from '@/sections/CaseStudy'
 import { Contact } from '@/sections/Contact'
 import { Hero } from '@/sections/Hero'
-import { SmallTools } from '@/sections/SmallTools'
 import { Team } from '@/sections/Team'
 import { Works } from '@/sections/Works'
 
@@ -30,7 +29,6 @@ export default function App() {
         <Team />
         <Works />
         <CaseStudy />
-        <SmallTools />
         <Approach />
         <Contact />
       </main>

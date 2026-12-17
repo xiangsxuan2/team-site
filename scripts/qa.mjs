@@ -20,7 +20,7 @@ const viewports = [
   { name: 'mobile', width: 390, height: 844, dsf: 2 },
 ]
 
-const sections = ['about', 'team', 'works', 'case', 'tools', 'approach', 'contact']
+const sections = ['about', 'team', 'works', 'case', 'approach', 'contact']
 
 async function scrollThrough(page) {
   await page.evaluate(async () => {
