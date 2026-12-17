@@ -41,6 +41,7 @@ src/
 ├─ lib/asset.ts        # public/ 资源路径（自动带 BASE_URL）
 └─ index.css           # 设计 token：色板、字体、字号阶梯、缓动
 scripts/
+├─ export-png.mjs   # 整页导出高清 PNG 长图（一键脚本）
 ├─ shoot.mjs        # 抓线上产品截图 → public/shots/*.webp
 ├─ qa.mjs           # 桌面/平板/移动三视口自查 + 横向溢出检查
 └─ og.mjs           # 生成 public/og.png 社交预览图
@@ -72,6 +73,19 @@ scripts/
 - **加联系方式**：`contacts` 数组追加一条（Contact 区块自动渲染）。
 
 截图缺失或加载失败时，`ProjectCover` 会自动退回文字 monogram，不会出现裂图。
+
+## 一键导出整页高清长图
+
+双击项目根目录的 `export-team-site.cmd`（桌面快捷方式「导出团队名片高清图」）即可。
+脚本会自动打开线上页面、等字体和图片加载、滚完整页触发入场动画，然后导出 **2880 px 宽**的整页 PNG（1440 CSS px @ 2x），保存到 `exports/` 并在资源管理器中定位到文件。
+
+```bash
+node scripts/export-png.mjs                              # 默认导出线上站点
+node scripts/export-png.mjs --open                       # 导出后打开所在文件夹
+node scripts/export-png.mjs <url> <out.png>              # 指定页面或输出路径
+```
+
+高清长图是本地产物，`exports/` 已加入 `.gitignore`，不会进部署包。
 
 ## 截图与自查
 

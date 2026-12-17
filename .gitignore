@@ -15,6 +15,9 @@ dist-ssr
 # Screenshot pipeline temp output (public/shots/*.webp is committed)
 .shots-tmp
 
+# 一键导出的整页高清长图（本地生成，不进仓库）
+exports
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
