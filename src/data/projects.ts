@@ -60,7 +60,6 @@ export const featuredProjects: Project[] = [
       },
     ],
   },
-  tradeProject,
   {
     id: 'animal-lineup',
     title: '动物排排站',
@@ -88,6 +87,7 @@ export const featuredProjects: Project[] = [
       },
     ],
   },
+  tradeProject,
 ]
 
 export const approachSteps: ApproachStep[] = [
