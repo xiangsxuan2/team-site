@@ -14,11 +14,22 @@ async function main() {
   try {
     const page = await browser.newPage({
       viewport: { width: 1200, height: 630 },
-      deviceScaleFactor: 2,
+      deviceScaleFactor: 1,
       reducedMotion: 'reduce',
     })
     await page.goto(URL, { waitUntil: 'networkidle' })
-    await page.waitForTimeout(1000)
+    await page.addStyleTag({ content: `
+      .desktop-nav, .github, .hero-actions, .skip-link { display: none; }
+      .hero-kicker { position: absolute; right: 48px; top: 28px; font-size: 15px; }
+      .hero-body { padding-block: 0; min-height: 425px; }
+      .masthead { background: transparent; backdrop-filter: none; }
+      .hero h1 { margin-top: 0; }
+      .hero-copy { max-width: none; }
+      .linked-rings { max-width: 393px; justify-self: center; }
+      .figures { padding-block: 37px; }
+    ` })
+    await page.evaluate(() => document.fonts.ready)
+    await page.locator('.figures').waitFor()
     await page.screenshot({ path: OUT })
     process.stdout.write(`✓ ${path.relative(process.cwd(), OUT)}\n`)
   } finally {

@@ -4,8 +4,7 @@
  * 输出：.shots-tmp/qa-*.png（不进 public/，只是自己看）
  *
  * 截图时强制 prefers-reduced-motion: reduce：
- * 这样平滑滚动（Lenis）不会接管滚动，入场动画也会退化成极短的淡入，
- * 整页截图才稳定。
+ * 关闭平滑滚动和封面入场，保持整页截图稳定。
  */
 import { mkdir } from 'node:fs/promises'
 import path from 'node:path'
@@ -20,7 +19,7 @@ const viewports = [
   { name: 'mobile', width: 390, height: 844, dsf: 2 },
 ]
 
-const sections = ['about', 'team', 'works', 'case', 'approach', 'contact']
+const sections = ['team', 'works', 'trade-ai', 'deeptouch', 'hackathon', 'contact']
 
 async function scrollThrough(page) {
   await page.evaluate(async () => {
@@ -48,7 +47,8 @@ async function main() {
         reducedMotion: 'reduce',
       })
       await page.goto(URL, { waitUntil: 'networkidle' })
-      await page.waitForTimeout(900)
+      await page.locator('#contact').waitFor()
+      await page.evaluate(() => document.fonts.ready)
 
       // 横向溢出检查（移动端最容易翻车的项）
       const overflow = await page.evaluate(() => {
@@ -62,23 +62,29 @@ async function main() {
           '\n',
       )
 
+      if (overflow.overflow > 1) process.exitCode = 1
+      const height = await page.evaluate(() => document.documentElement.scrollHeight)
+      console.log(`高度 ${height}px，约 ${(height / vp.height).toFixed(1)} 屏`)
       await page.screenshot({ path: path.join(OUT, `qa-${vp.name}-hero.png`) })
 
       await scrollThrough(page)
+      await page.evaluate(() => Promise.all([...document.images].map(img => img.decode())))
       await page.screenshot({
         path: path.join(OUT, `qa-${vp.name}-full.png`),
         fullPage: true,
       })
 
+      const hideHeader = await page.addStyleTag({ content: '.masthead { visibility: hidden }' })
       for (const id of sections) {
         const el = page.locator(`#${id}`)
-        if ((await el.count()) === 0) continue
+        if ((await el.count()) !== 1) throw new Error(`缺少或重复的章节 #${id}`)
         await el.scrollIntoViewIfNeeded()
         await page.waitForTimeout(250)
         await el.screenshot({ path: path.join(OUT, `qa-${vp.name}-${id}.png`) })
       }
 
       if (vp.name === 'mobile') {
+        await hideHeader.evaluate(style => style.remove())
         await page.evaluate(() => window.scrollTo(0, 0))
         await page.getByRole('button', { name: '打开菜单' }).click()
         await page.waitForTimeout(500)

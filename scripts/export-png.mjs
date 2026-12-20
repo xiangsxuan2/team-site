@@ -130,6 +130,7 @@ async function waitForAssets(page) {
     const images = Array.from(document.images)
     await Promise.all(
       images.map((image) => {
+        image.loading = 'eager'
         if (image.complete && image.naturalWidth > 0) return Promise.resolve()
         return new Promise((resolve) => {
           const done = () => resolve()
@@ -211,7 +212,7 @@ async function exportPng({ browser, url, out }) {
     await waitForAssets(page)
     await scrollThroughPage(page)
 
-    // 暂停 CSS 动画（例如首屏跑马灯）和过渡，避免截图时出现半帧。
+    // 暂停 CSS 动画和过渡，避免截图时出现半帧。
     await page.addStyleTag({
       content: `
         *, *::before, *::after {

@@ -66,6 +66,10 @@ async function main() {
   console.log('缺 alt 的图片:', report.imagesWithoutAlt, report.imagesWithoutAlt === 0 ? '✓' : '⚠')
   console.log('无可访问名称的链接/按钮:', report.unnamedControls, report.unnamedControls === 0 ? '✓' : '⚠')
   console.log('<main> 存在:', report.hasMain ? '✓' : '⚠')
+  if (report.h1 !== 1 || report.skips.length || report.imagesWithoutAlt ||
+      report.unnamedControls || !report.hasMain || !report.title || !report.lang) {
+    process.exitCode = 1
+  }
   console.log('\n标题大纲:')
   for (const h of report.headings) {
     console.log(`${'  '.repeat(Math.max(0, h.level - 1))}h${h.level} ${h.text}`)
