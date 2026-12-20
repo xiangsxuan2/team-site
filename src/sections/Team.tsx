@@ -29,20 +29,20 @@ function MemberCard({ member }: { member: Member }) {
           text={member.monogram}
           className="h-52 w-full transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.03] sm:h-60"
         />
-        <span className="absolute top-4 left-4 font-mono text-eyebrow uppercase text-foreground/50">
-          {member.roleEn}
-        </span>
       </div>
 
       <div className="flex flex-1 flex-col p-7 lg:p-9">
-        <div className="flex items-baseline justify-between gap-3">
-          <h3 className="text-h3 font-medium">{member.name}</h3>
-          <span className="font-mono text-eyebrow uppercase text-muted-foreground">
-            {member.latin}
+        <h3 className="flex flex-wrap items-center gap-3 text-h3 font-medium">
+          {member.name}
+          <span className="border-l border-border pl-3 text-base tracking-normal">
+            {member.role}
           </span>
-        </div>
+        </h3>
+        <p lang="en" className="mt-2 font-mono text-xs leading-relaxed text-muted-foreground">
+          {member.latin} · <span className="inline-block">{member.roleEn}</span>
+        </p>
 
-        <p className="mt-4 text-sm leading-relaxed text-muted-foreground text-pretty">
+        <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground text-pretty">
           {member.statement}
         </p>
 
@@ -78,7 +78,7 @@ export function Team() {
           index="02"
           label="The team"
           title="两个人，两条互补的能力线"
-          description="没有复杂组织架构，也没有虚构的团队规模。产品思维与技术执行，在同一间屋子里直接对接。"
+          description="一位拥有外贸行业经验的产品经理，一位拥有大型项目研发经验的核心开发工程师。我们将行业洞察、产品思维与工程能力相结合，从真实业务需求出发，打造具有实际应用价值的产品。"
         />
       </Reveal>
 

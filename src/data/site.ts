@@ -53,9 +53,9 @@ export const members: Member[] = [
     name: '威廉陈',
     latin: 'William Chen',
     role: '产品经理',
-    roleEn: 'PRODUCT / STRATEGY',
+    roleEn: 'Product & Strategy',
     monogram: 'WC',
-    focus: ['问题发现', '产品定义', '体验设计'],
+    focus: ['国际贸易背景', '产品规划', '需求分析', '体验设计'],
     duties: [
       '产品构思与创意探索',
       '需求分析与问题识别',
@@ -64,16 +64,16 @@ export const members: Member[] = [
       '推动产品从想法走向实际应用',
     ],
     statement:
-      '把模糊的需求收敛成一个可以被判断的产品问题，再把它翻译成清晰的功能与体验。',
+      '国际贸易专业背景，拥有多年外贸企业从业经验，熟悉外贸业务流程与实际业务场景。擅长从业务需求出发，挖掘用户痛点，将行业经验转化为产品设计与解决方案。',
   },
   {
     id: 'blaze',
     name: '大象',
     latin: 'Blaze Xiang',
-    role: '技术开发',
-    roleEn: 'ENGINEERING / DEVELOPMENT',
+    role: '核心开发工程师',
+    roleEn: 'Engineering & Development',
     monogram: 'BX',
-    focus: ['架构设计', '全栈实现', 'AI 集成'],
+    focus: ['大型项目经验', '系统架构', '全栈开发', 'AI 集成'],
     duties: [
       '技术架构设计',
       '前后端开发',
@@ -82,7 +82,7 @@ export const members: Member[] = [
       '产品工程实现与部署',
     ],
     statement:
-      '从需求到技术方案，从原型到实际产品，独立完成产品的工程实现与上线。',
+      '拥有多年大型项目研发经验，曾担任核心开发工程师，具备扎实的系统架构设计与全栈开发能力。擅长复杂业务系统的设计与实现，能够独立完成从技术选型、架构设计到开发部署的全过程。',
   },
 ]
 
